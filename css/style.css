@@ -1,59 +1,115 @@
 
+/* Theme colours */
+
+:root {
+    color-scheme: dark;
+
+    --background: #121212;
+    --section-background: #1e1e1e;
+    --card-background: #262626;
+    --surface: #303030;
+    --border: #414141;
+
+    --text: #f4f4f5;
+    --muted: #b4b4b4;
+    --accent: #34d399;
+    --accent-dark: #047857;
+    --accent-hover: #065f46;
+
+    --bs-body-bg: var(--background);
+    --bs-body-color: var(--text);
+    --bs-secondary-color: var(--muted);
+    --bs-border-color: var(--border);
+    --bs-primary-rgb: 52, 211, 153;
+    --bs-light-rgb: 18, 18, 18;
+    --bs-link-color-rgb: 52, 211, 153;
+    --bs-link-hover-color-rgb: 110, 231, 183;
+    --bs-emphasis-color: #ffffff;
+    --bs-emphasis-color-rgb: 255, 255, 255;
+}
+
 /* General styling */
+
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 85px;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f8fafc;
-    color: #1e293b;
+    background-color: var(--background);
+    color: var(--text);
 }
 
-/* Navigation */
+hr {
+    border-color: #626262;
+}
+
+::selection {
+    background-color: var(--accent);
+    color: var(--background);
+}
+
+/* Navigation bar */
+
 .navbar {
     padding: 15px 0;
+    background-color: #0a0a0a !important;
+    border-bottom: 1px solid var(--surface);
+}
+
+.navbar .navbar-brand {
+    color: var(--text);
+}
+
+.navbar .nav-link {
+    color: var(--muted);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus,
+.navbar .nav-link.active {
+    color: var(--accent);
 }
 
 /* Hero section */
+
 .hero-section {
-    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    background: linear-gradient(135deg, #0a0a0a, #292929);
     min-height: 500px;
     display: flex;
     align-items: center;
 }
 
-/* Temporary profile photo placeholder */
-.profile-placeholder {
-    width: 250px;
-    height: 250px;
-    border-radius: 50%;
-    background-color: #334155;
-    border: 4px solid #60a5fa;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: auto;
-}
-
 .profile-photo {
     width: 250px;
-    height: 250px;
     max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
     border-radius: 50%;
     object-fit: cover;
-    object-position: 25% 50%;
-    border: 4px solid #60a5fa;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-} 
+    object-position: center;
+    display: block;
+    margin: 0 auto;
+    border: 4px solid var(--accent);
+    box-shadow: 0 0 25px rgba(52, 211, 153, 0.15);
+}
 
 /* General section styling */
+
 .section-padding {
     padding: 80px 0;
 }
 
+#education,
+#projects,
+#skills,
+#hobbies {
+    background-color: var(--section-background);
+}
+
 .section-title {
+    color: var(--text);
     font-size: 32px;
     font-weight: 700;
     text-align: center;
@@ -65,60 +121,155 @@ body {
     display: block;
     width: 60px;
     height: 4px;
-    background-color: #2563eb;
+    background-color: var(--accent);
     margin: 12px auto 0;
     border-radius: 2px;
 }
 
+/* Bootstrap cards */
+
+.card {
+    background-color: var(--card-background);
+    color: var(--text);
+    border: 1px solid var(--border) !important;
+    border-radius: 12px;
+}
+
+/* Primary buttons */
+
+.btn-primary {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: var(--accent-dark);
+    --bs-btn-border-color: var(--accent-dark);
+
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--accent-hover);
+    --bs-btn-hover-border-color: var(--accent);
+
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--accent-hover);
+    --bs-btn-active-border-color: var(--accent);
+
+    --bs-btn-disabled-bg: var(--accent-dark);
+    --bs-btn-disabled-border-color: var(--accent-dark);
+    --bs-btn-focus-shadow-rgb: 52, 211, 153;
+}
+
+/* Outline buttons */
+
+.btn-outline-primary {
+    --bs-btn-color: var(--accent);
+    --bs-btn-border-color: var(--accent);
+
+    --bs-btn-hover-color: var(--background);
+    --bs-btn-hover-bg: var(--accent);
+    --bs-btn-hover-border-color: var(--accent);
+
+    --bs-btn-active-color: var(--background);
+    --bs-btn-active-bg: var(--accent);
+    --bs-btn-active-border-color: var(--accent);
+
+    --bs-btn-disabled-color: var(--accent);
+    --bs-btn-disabled-border-color: var(--accent);
+    --bs-btn-focus-shadow-rgb: 52, 211, 153;
+}
+
+/* Badges */
+
+.badge {
+    font-weight: 500;
+}
+
+.badge.bg-primary {
+    background-color: var(--accent-dark) !important;
+    color: #ffffff;
+}
+
+.badge.bg-success {
+    background-color: #166534 !important;
+    color: #ffffff;
+}
+
+.badge.bg-warning {
+    background-color: #fbbf24 !important;
+    color: var(--background) !important;
+}
+
 /* About Me section */
+
 #about p {
     line-height: 1.8;
 }
 
-#about .card {
-    border-radius: 12px;
+/* Education search */
+
+.form-control {
+    background-color: var(--card-background);
+    color: var(--text);
+    border: 1px solid #626262;
 }
 
-/* Scrollable module grades table */
+.form-control::placeholder {
+    color: #a3a3a3;
+}
+
+.form-control:focus {
+    background-color: var(--card-background);
+    color: var(--text);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.15);
+}
+
+/* Module grades table */
+
+.table {
+    --bs-table-color: var(--text);
+    --bs-table-bg: var(--card-background);
+    --bs-table-striped-bg: var(--surface);
+    --bs-table-striped-color: var(--text);
+    --bs-table-hover-bg: #3b3b3b;
+    --bs-table-hover-color: #ffffff;
+    --bs-table-border-color: var(--border);
+}
+
+.table-dark {
+    --bs-table-bg: #0a0a0a;
+    --bs-table-color: var(--accent);
+    --bs-table-border-color: var(--border);
+}
+
 .education-section .table-responsive {
     max-height: 400px;
-    overflow-y: auto;
+    overflow: auto;
+    border: 1px solid var(--border);
     border-radius: 8px;
-}
-
-/* Keep table headings visible when scrolling */
-#moduleTable thead {
-    position: sticky;
-    top: 0;
-    z-index: 1;
+    scrollbar-color: #626262 var(--section-background);
 }
 
 #moduleTable {
     margin-bottom: 0;
 }
 
-
-/* Projects Section */
-
-.projects-section {
-    background-color: #eaf0f7;
+#moduleTable thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
 }
+
+#moduleTable thead th {
+    background-color: #0a0a0a;
+    color: var(--accent);
+}
+
+/* Projects section */
 
 .project-card {
-    border-radius: 12px;
     overflow: hidden;
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
-}
-
-.project-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
 }
 
 .project-banner {
-    background-color: #dce7f5;
-    color: #1e3a5f;
+    background-color: var(--surface);
+    color: var(--accent);
     min-height: 120px;
     display: flex;
     align-items: center;
@@ -127,6 +278,7 @@ body {
     text-align: center;
     font-size: 22px;
     font-weight: 700;
+    border-bottom: 1px solid var(--border);
 }
 
 .project-card p {
@@ -135,7 +287,6 @@ body {
 
 .project-card .badge {
     padding: 7px 10px;
-    font-weight: 500;
 }
 
 #projectFilters .btn {
@@ -146,32 +297,28 @@ body {
     font-size: 14px;
 }
 
-.project-image {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
+/* Card hover effects */
+
+.project-card,
+.skill-card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .project-card {
-        transition: none;
+@media (hover: hover) {
+    .project-card:hover,
+    .skill-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent) !important;
+        box-shadow: 0 10px 25px rgba(52, 211, 153, 0.12) !important;
     }
-
-    .project-card:hover {
-        transform: none;
-    }
 }
 
-
-/* Work Experience Section */
-
-#experience {
-    background-color: #f8fafc;
-}
+/* Work Experience section */
 
 .experience-card {
-    border-radius: 12px;
-    border-left: 5px solid #2563eb !important;
+    border-left: 5px solid var(--accent) !important;
 }
 
 .experience-card p {
@@ -189,18 +336,18 @@ body {
 
 .experience-card .badge {
     padding: 8px 12px;
-    font-weight: 500;
     font-size: 13px;
 }
 
 .achievement-box {
-    background-color: #eaf0f7;
+    background-color: #1a1a1a;
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 20px;
 }
 
 .achievement-box h5 {
-    color: #2563eb;
+    color: var(--accent);
     font-size: 17px;
     font-weight: 700;
 }
@@ -210,24 +357,10 @@ body {
     margin-bottom: 0;
 }
 
-
-/* Skills and Achievements Section */
-
-.skills-section {
-    background-color: #eaf0f7;
-}
-
-.skill-card {
-    border-radius: 12px;
-    transition: transform 0.3s ease;
-}
-
-.skill-card:hover {
-    transform: translateY(-5px);
-}
+/* Skills and Achievements section */
 
 .skill-card h3 {
-    color: #1e3a5f;
+    color: var(--accent);
     margin-bottom: 20px;
 }
 
@@ -238,22 +371,19 @@ body {
 }
 
 .skill-tags span {
-    background-color: #eaf0f7;
-    color: #1e3a5f;
+    background-color: var(--surface);
+    color: #d1fae5;
+    border: 1px solid var(--border);
     padding: 8px 12px;
     border-radius: 6px;
     font-size: 13px;
     font-weight: 500;
 }
 
-.achievement-card {
-    border-radius: 12px;
-}
-
 .achievement-value {
     font-size: 42px;
     font-weight: 700;
-    color: #2563eb;
+    color: var(--accent);
     margin-bottom: 10px;
 }
 
@@ -261,34 +391,17 @@ body {
     line-height: 1.7;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .skill-card {
-        transition: none;
-    }
+/* Contact section */
 
-    .skill-card:hover {
-        transform: none;
-    }
-}
-
-
-/* Contact Section */
-
-.contact-section {
-    background-color: #f8fafc;
-}
-
-.contact-card {
-    border-radius: 12px;
-}
-
-.contact-card h3 {
-    color: #1e3a5f;
+.contact-card h3,
+.hobby-card h3 {
+    color: var(--accent);
     margin-bottom: 15px;
 }
 
-.contact-card p {
-    color: #64748b;
+.contact-card p,
+.hobby-card p {
+    color: var(--muted);
     line-height: 1.7;
 }
 
@@ -296,16 +409,23 @@ body {
     margin-top: 10px;
 }
 
-/* Contact Modal */
+/* Contact modal */
 
 .modal-content {
+    background-color: var(--card-background);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
 }
 
 .modal-header {
-    background-color: #eaf0f7;
-    color: #1e293b;
+    background-color: #1a1a1a;
+    border-bottom-color: var(--border);
+}
+
+.modal-footer {
+    border-top-color: var(--border);
 }
 
 .modal-body {
@@ -325,61 +445,56 @@ body {
     text-decoration: underline;
 }
 
-
-/* Hobbies and Interests Section */
-
-.hobbies-section {
-    background-color: #eaf0f7;
+.btn-close {
+    filter: invert(1);
 }
 
-.hobby-card {
-    border-radius: 12px;
-}
+/* Hobbies and Interests section */
 
 .hobby-icon {
     font-size: 40px;
     margin-bottom: 20px;
 }
 
-.hobby-card h3 {
-    color: #1e3a5f;
-    margin-bottom: 15px;
-}
-
 .hobby-card p {
-    line-height: 1.7;
-    color: #64748b;
     margin-bottom: 0;
 }
 
 /* Footer */
 
 .portfolio-footer {
-    background-color: #212529;
-    color: #ffffff;
+    background-color: #0a0a0a;
+    color: var(--text);
+    border-top: 1px solid var(--surface);
     padding: 40px 0;
 }
 
 .portfolio-footer p {
-    color: #cbd5e1;
+    color: var(--muted);
     font-size: 14px;
 }
 
 .portfolio-footer a:not(.btn) {
-    color: #ffffff;
+    color: var(--text);
     text-decoration: none;
     margin: 0 10px;
 }
 
 .portfolio-footer a:not(.btn):hover {
-    color: #60a5fa;
+    color: var(--accent);
 }
 
-.portfolio-footer hr {
-    border-color: #64748b;
+/* Keyboard accessibility */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 /* Mobile responsiveness */
+
 @media (max-width: 767.98px) {
 
     .hero-section {
@@ -401,9 +516,12 @@ body {
         font-size: 17px;
     }
 
+    .hero-section .btn {
+        margin-bottom: 10px;
+    }
+
     .profile-photo {
         width: 200px;
-        height: 200px;
     }
 
     .section-padding {
@@ -415,7 +533,35 @@ body {
         margin-bottom: 30px;
     }
 
-    .hero-section .btn {
-        margin-bottom: 10px;
+    .project-banner {
+        min-height: 100px;
+        font-size: 19px;
+    }
+
+    .education-section .table-responsive {
+        max-height: 350px;
+    }
+
+    .achievement-value {
+        font-size: 36px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .project-card,
+    .skill-card {
+        transition: none;
+    }
+
+    .project-card:hover,
+    .skill-card:hover {
+        transform: none;
     }
 }
