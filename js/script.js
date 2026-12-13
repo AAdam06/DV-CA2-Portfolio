@@ -1,4 +1,3 @@
-// Module search functionality
 
 const moduleSearch = document.getElementById("moduleSearch");
 const moduleRows = document.querySelectorAll("#moduleTable tbody tr");
@@ -30,9 +29,6 @@ moduleSearch.addEventListener("input", filterModules);
 
 filterModules();
 
-
-// Interactive project filtering
-
 const projectButtons = document.querySelectorAll(
     "#projectFilters button"
 );
@@ -50,17 +46,14 @@ projectButtons.forEach(function (button) {
         const selectedCategory = button.dataset.filter;
         let visibleProjects = 0;
 
-        // Remove active state from all buttons
         projectButtons.forEach(function (btn) {
             btn.classList.remove("active");
             btn.setAttribute("aria-pressed", "false");
         });
 
-        // Highlight the selected button
         button.classList.add("active");
         button.setAttribute("aria-pressed", "true");
 
-        // Show or hide projects based on the category
         projectItems.forEach(function (project) {
 
             const projectCategory = project.dataset.category;
@@ -77,7 +70,6 @@ projectButtons.forEach(function (button) {
 
         });
 
-        // Update the number of visible projects
         projectCount.textContent =
             "Showing " + visibleProjects + " of " +
             projectItems.length + " projects";
